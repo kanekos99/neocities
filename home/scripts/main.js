@@ -27,16 +27,29 @@ const blogPostsContainer = document.getElementById("notice-posts-container");
 const app = {
   init: function () {
     console.log("Hello world :)");
-    loadChangelog();
-    loadToDo();
-    loadAnnoucements();
-    loadOtherNews();
-    loadArt();
+    loadSiteUpdates();
+    loadLatestArt();
     loadBlogPosts();
   },
 };
 
 app.init();
+
+function loadSiteUpdates() {
+  const changelogScriptPath = "home/scripts/changelog.js";
+  const changelogScript = document.createElement("script");
+  changelogScript.src =
+    changelogScriptPath + "?nocache=" + new Date().getTime();
+  changelogScript.async = true;
+  document.head.appendChild(changelogScript);
+  changelogScript.onload = function () {
+    loadChangelog();
+    loadToDo();
+    loadAnnoucements();
+    loadOtherNews();
+    loadFeaturedArt();
+  };
+}
 
 function loadChangelog() {
   changelog.forEach((log, index) => {
@@ -88,11 +101,11 @@ function loadOtherNews() {
     announcementOthersDate.innerHTML = otherNews[0].date;
     announcementOthersText.innerHTML = otherNews[0].status;
   } else {
-    announcementOthersText.innerHTML = "No other anncouncemnts right now!";
+    announcementOthersText.innerHTML = "No other annoucements right now!";
   }
 }
 
-function loadArt() {
+function loadFeaturedArt() {
   featuredArt.forEach((image) => {
     const imageHTML = `
       <div class="notice-art-thumbnail">
@@ -108,12 +121,22 @@ function loadArt() {
     `;
     featuredArtGallery.insertAdjacentHTML("beforeend", imageHTML);
   });
+}
 
-  sketch_images.slice(0, 3).forEach((image) => {
-    const baseUrl = "https://kanekos99.github.io/sketch-gallery";
-    const imageUrl = image.replace(/^\./, baseUrl);
+function loadLatestArt() {
+  const latestArtScriptPath =
+    "https://kanekos99.github.io/sketch-gallery/scripts/images.js";
+  const latestArtScript = document.createElement("script");
+  latestArtScript.src =
+    latestArtScriptPath + "?nocache=" + new Date().getTime();
+  latestArtScript.async = true;
+  document.head.appendChild(latestArtScript);
+  latestArtScript.onload = function () {
+    sketch_images.slice(0, 3).forEach((image) => {
+      const baseUrl = "https://kanekos99.github.io/sketch-gallery";
+      const imageUrl = image.replace(/^\./, baseUrl);
 
-    const imageHTML = `
+      const imageHTML = `
       <div class="notice-art-thumbnail">
         <img
           class="notice-art-img"
@@ -125,8 +148,9 @@ function loadArt() {
         />
       </div>
     `;
-    latestArtGallery.insertAdjacentHTML("beforeend", imageHTML);
-  });
+      latestArtGallery.insertAdjacentHTML("beforeend", imageHTML);
+    });
+  };
 }
 
 function showImage(image) {
@@ -139,10 +163,18 @@ function showImage(image) {
 }
 
 function loadBlogPosts() {
-  blog_posts.slice(0, 3).forEach((post) => {
-    const postDate = post.date.split("T")[0];
+  const latestBlogScriptPath =
+    "https://kanekos.neocities.org/blog/blog-posts-summary.js";
+  const latestBlogScript = document.createElement("script");
+  latestBlogScript.src =
+    latestBlogScriptPath + "?nocache=" + new Date().getTime();
+  latestBlogScript.async = true;
+  document.head.appendChild(latestBlogScript);
+  latestBlogScript.onload = function () {
+    blog_posts.slice(0, 3).forEach((post) => {
+      const postDate = post.date.split("T")[0];
 
-    const postHTML = `
+      const postHTML = `
       <div class="notice-post">
         <p>
           <span class="notice-post-date">${postDate}</span>
@@ -161,8 +193,9 @@ function loadBlogPosts() {
         </p>
       </div>
     `;
-    blogPostsContainer.insertAdjacentHTML("beforeend", postHTML);
-  });
+      blogPostsContainer.insertAdjacentHTML("beforeend", postHTML);
+    });
+  };
 }
 
 new Sortable(sortabeletodo, {

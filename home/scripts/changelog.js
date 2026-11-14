@@ -1,5 +1,9 @@
 const changelog = [
   {
+    status: `Added cache busting for some home page scripts, blog, and OC gallery`,
+    date: "14/11/2026",
+  },
+  {
     status: `Added <a href="https://kanekos.neocities.org/oc-gallery/">OC gallery</a> to the home page directory`,
     date: "23/10/2026",
   },

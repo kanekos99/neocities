@@ -49,3 +49,20 @@
   color: white;
   transition: ease-in-out 0.2s;
 }
+
+.webring-title {
+  line-height: 1.1;
+  font-weight: bold;
+  font-family: "Dosis";
+  margin-top: 7px;
+}
+
+.webring-title a {
+  color: #2b7379;
+  text-decoration: dotted underline #67a9a9 3px;
+}
+
+.webring-title a:hover {
+  color: #2b7379;
+  text-decoration: solid underline #67a9a9 3px;
+}
