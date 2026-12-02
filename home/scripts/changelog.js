@@ -1,6 +1,10 @@
 const changelog = [
   {
-    status: `Added cache busting for some home page scripts, blog, and OC gallery. Added archived version of the <a href="https://kanekos.neocities.org/archive/home/">old home page</a>`,
+    status: `Added a <a href="https://kanekos.neocities.org/fun/advent-calendar-2026/">2026 Advent Calendar Page</a>`,
+    date: "02/12/2026",
+  },
+  {
+    status: `Added cache busting for some home page scripts and added archived version of the <a href="https://kanekos.neocities.org/archive/home/">old home page</a>`,
     date: "14/11/2026",
   },
   {
