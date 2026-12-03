@@ -4,10 +4,21 @@ const day0Content = document.getElementById("day-0");
 
 const app = {
   init: function () {
-    console.log("Hello world :)");
-    loadDays();
+    loadContent();
   },
 };
+
+function loadContent() {
+  const changelogScriptPath = "scripts/days.js";
+  const changelogScript = document.createElement("script");
+  changelogScript.src =
+    changelogScriptPath + "?nocache=" + new Date().getTime();
+  changelogScript.async = true;
+  document.head.appendChild(changelogScript);
+  changelogScript.onload = function () {
+    loadDays();
+  };
+}
 
 function loadDays() {
   for (let i = 1; i <= 24; i++) {
@@ -64,7 +75,6 @@ const contentModal = document.getElementById("contentModal");
 
 contentModal.addEventListener("hidden.bs.modal", function () {
   const dayContentArray = document.querySelectorAll(".day-content");
-  console.log(dayContentArray);
   dayContentArray.forEach((dayContent) => {
     dayContent.style.display = "none";
   });

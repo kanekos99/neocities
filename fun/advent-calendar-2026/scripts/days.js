@@ -1,4 +1,5 @@
 const days = [
     "Digital Advent Calendar",
-    "Public Christmas Wishlist"
+    "Public Christmas Wishlist",
+    "Favourite Things"
 ]
